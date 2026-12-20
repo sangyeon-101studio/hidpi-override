@@ -1,0 +1,31 @@
+# macOS and development tools
+.DS_Store
+._*
+.build/
+.swiftpm/
+xcuserdata/
+build/
+*.app/
+*.dSYM/
+*.zip
+HiDPIOverrideApp/Resources/AppIcon.icns
+
+# Local configuration and credentials
+.env
+.env.*
+*.env
+*.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Local diagnostics, notes and reference tools
+*.log
+dev_log.md
+REVIEW-*.md
+HANDOFF.md
+hidpi_override.py
+__pycache__/
