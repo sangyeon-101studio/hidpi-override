@@ -8,6 +8,7 @@ build/
 *.app/
 *.dSYM/
 *.zip
+!/Release/HiDPIOverride-1.0.1-macOS-arm64.zip
 HiDPIOverrideApp/Resources/AppIcon.icns
 
 # Local configuration and credentials
