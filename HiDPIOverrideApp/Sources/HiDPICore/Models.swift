@@ -1,5 +1,5 @@
 // HiDPI Override — Native Apple Silicon External Display HiDPI Utility
-// Copyright © 2026 HiDPI Override contributors.
+// Copyright © 2026 sangyeon.
 // Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 
 import Foundation
@@ -12,8 +12,8 @@ func nonBoolInt(_ value: Any?) -> Int? {
 
 public enum HiDPIConstants {
     public static let appName = "HiDPI Override"
-    public static let author = "HiDPI Override contributors"
-    public static let copyright = "Copyright © 2026 HiDPI Override contributors. All rights reserved."
+    public static let author = "sangyeon"
+    public static let copyright = "Copyright © 2026 sangyeon. All rights reserved."
     public static let licenseName = "Apache-2.0"
     public static let defaultBundleIdentifier = "org.hidpioverride.HiDPIOverride"
     public static let toolVersion = "1.0.1"

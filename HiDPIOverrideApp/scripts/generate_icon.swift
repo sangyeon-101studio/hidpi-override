@@ -1,6 +1,6 @@
 #!/usr/bin/env swift
 // HiDPI Override — Native Apple Silicon External Display HiDPI Utility
-// Copyright © 2026 HiDPI Override contributors.
+// Copyright © 2026 sangyeon.
 // Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 
 import AppKit

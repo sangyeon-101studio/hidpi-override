@@ -119,7 +119,7 @@ shasum -a 256 ~/Downloads/HiDPIOverride-1.0.1-macOS-arm64.zip
 SHA-256 값이 아래와 다르면 실행하지 마세요. 이 값은 파일 일치 여부를 확인하는 용도이며 Apple 공증을 대신하지 않습니다.
 
 ```text
-0eee5f43bcffa51f968176718ad3fc1da75d41fd11698ac982a907b26ae95c9b
+13792afe973712534bb65ce4ab680a753f5434634bb68b3af9c7f344d5cc677d
 ```
 
 ### 소스에서 빌드하기
@@ -151,4 +151,4 @@ A macOS menu bar app for trying HiDPI modes on external displays and managing pe
 
 ## License
 
-[Apache License 2.0](LICENSE) · [NOTICE](NOTICE)
+Copyright © 2026 sangyeon · [Apache License 2.0](LICENSE) · [NOTICE](NOTICE)

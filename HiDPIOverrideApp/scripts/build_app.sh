@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # HiDPI Override — macOS .app bundle builder & installer
-# Copyright © 2026 HiDPI Override contributors.
+# Copyright © 2026 sangyeon.
 # Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE).
 set -euo pipefail
 
