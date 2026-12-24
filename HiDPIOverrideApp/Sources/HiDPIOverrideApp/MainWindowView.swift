@@ -31,6 +31,12 @@ struct MainWindowView: View {
                     .padding(.bottom, 8)
             }
 
+            if viewModel.needsReapplyForConnection {
+                reapplyNoticeBanner
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
+            }
+
             if let pending = viewModel.pendingRevert {
                 pendingRevertBanner(pending)
                     .padding(.horizontal, 16)
@@ -167,6 +173,23 @@ struct MainWindowView: View {
             Text(base + extra)
                 .font(.caption)
             Spacer()
+        }
+        .padding(8)
+        .background(Color.orange.opacity(0.12))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+
+    private var reapplyNoticeBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "cable.connector")
+                .foregroundStyle(.orange)
+            Text("모니터 연결 방식(HDMI·USB-C 등)이 바뀐 것 같습니다. 저장해 둔 설정이 지금 연결에는 적용되지 않으니 Override 설정에서 다시 적용하세요.")
+                .font(.caption)
+            Spacer()
+            if selectedTab != .overrideConfig {
+                Button("Override 설정 열기") { selectedTab = .overrideConfig }
+                    .controlSize(.small)
+            }
         }
         .padding(8)
         .background(Color.orange.opacity(0.12))

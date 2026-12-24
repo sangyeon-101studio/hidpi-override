@@ -137,12 +137,18 @@ public enum OverrideStore {
         let hasForeign = existing.exists && !existing.isOurs
         var siblingFiles: [String] = []
         var systemPath: String?
+        var otherConnectionFile: String?
 
         if let vid = display.vendorID, let pid = display.productID {
             let paths = overridePaths(vendorID: vid, productID: pid, root: overridesRoot)
             let targetBase = (paths.filePath as NSString).lastPathComponent
             if let items = try? FileManager.default.contentsOfDirectory(atPath: paths.vendorDir) {
                 siblingFiles = items.filter { $0 != targetBase }.sorted()
+            }
+            if !existing.exists {
+                otherConnectionFile = siblingFiles.first {
+                    isOwnOverride(at: (paths.vendorDir as NSString).appendingPathComponent($0), forMonitorNamed: display.name)
+                }
             }
             let sysCandidate = overridePaths(vendorID: vid, productID: pid, root: systemOverridesRoot).filePath
             if FileManager.default.fileExists(atPath: sysCandidate) {
@@ -168,8 +174,23 @@ public enum OverrideStore {
             hasForeignOverride: hasForeign,
             siblingFiles: siblingFiles,
             systemOverridePath: systemPath,
-            toolConflicts: toolConflicts
+            toolConflicts: toolConflicts,
+            otherConnectionFile: otherConnectionFile
         )
+    }
+
+    /// True only for a readable `DisplayProductID-<hex>` file written by this tool for the same monitor name.
+    private static func isOwnOverride(at path: String, forMonitorNamed name: String) -> Bool {
+        let prefix = "DisplayProductID-"
+        let fileName = (path as NSString).lastPathComponent
+        guard !name.isEmpty, name != "Unknown",
+              fileName.hasPrefix(prefix), Int(fileName.dropFirst(prefix.count), radix: 16) != nil
+        else { return false }
+        let info = loadExisting(at: path)
+        guard info.isOurs, info.errorMessage == nil, let data = info.fileData,
+              let dict = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
+        else { return false }
+        return dict["DisplayProductName"] as? String == name
     }
 
     public static func validateTargets(

@@ -396,17 +396,22 @@ public struct ConflictReport: Sendable, Hashable {
     public let siblingFiles: [String]
     public let systemOverridePath: String?
     public let toolConflicts: [KnownToolConflict]
+    /// This tool's Override for a monitor of the same name under another product ID.
+    /// One monitor can report a different product ID per input (e.g. HDMI and USB-C).
+    public let otherConnectionFile: String?
 
     public init(
         hasForeignOverride: Bool,
         siblingFiles: [String],
         systemOverridePath: String?,
-        toolConflicts: [KnownToolConflict]
+        toolConflicts: [KnownToolConflict],
+        otherConnectionFile: String? = nil
     ) {
         self.hasForeignOverride = hasForeignOverride
         self.siblingFiles = siblingFiles
         self.systemOverridePath = systemOverridePath
         self.toolConflicts = toolConflicts
+        self.otherConnectionFile = otherConnectionFile
     }
 }
 

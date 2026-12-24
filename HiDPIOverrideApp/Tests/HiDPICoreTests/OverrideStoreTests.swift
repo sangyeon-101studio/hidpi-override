@@ -77,6 +77,44 @@ final class OverrideStoreTests: XCTestCase {
         XCTAssertNotNil(corrupt.errorMessage)
     }
 
+    /// Same monitor moved from HDMI (e26) to USB-C (e25): only this tool's file for the same name counts.
+    func testDetectsOwnOverrideSavedForAnotherConnection() throws {
+        let root = tempDir.appendingPathComponent("Overrides").path
+        let current = ExternalDisplay(name: "Test UltraWide", vendorID: 0x1a2b, productID: 0xe25)
+        let other = OverrideStore.overridePaths(vendorID: 0x1a2b, productID: 0xe26, root: root)
+        try FileManager.default.createDirectory(atPath: other.vendorDir, withIntermediateDirectories: true)
+        let entries = ScaleResolutionCodec.buildEntries(targets: [Resolution(3008, 1260)], native: Resolution(3440, 1440))
+
+        func write(name: String, marked: Bool, to path: String) throws {
+            var dict = ScaleResolutionCodec.buildPlistDictionary(
+                display: ExternalDisplay(name: name, vendorID: 0x1a2b, productID: 0xe26),
+                entries: entries, targets: [Resolution(3008, 1260)]
+            )
+            if !marked { dict[HiDPIConstants.markerKey] = nil }
+            try ScaleResolutionCodec.serializeXMLPlist(dict).write(to: URL(fileURLWithPath: path))
+        }
+        func detected() -> String? {
+            let path = OverrideStore.overridePaths(vendorID: 0x1a2b, productID: 0xe25, root: root).filePath
+            return OverrideStore.detectConflicts(
+                display: current, existing: OverrideStore.loadExisting(at: path), overridesRoot: root,
+                systemOverridesRoot: tempDir.appendingPathComponent("Sys").path, checkTools: false
+            ).otherConnectionFile
+        }
+
+        XCTAssertNil(detected())
+        try write(name: "Another Monitor", marked: true, to: other.filePath)
+        XCTAssertNil(detected(), "A different monitor of the same maker must not trigger the notice")
+        try write(name: "Test UltraWide", marked: false, to: other.filePath)
+        XCTAssertNil(detected(), "Another tool's file must not trigger the notice")
+        try write(name: "Test UltraWide", marked: true, to: other.filePath)
+        XCTAssertEqual(detected(), "DisplayProductID-e26")
+
+        // Once the current connection has its own file, the notice goes away.
+        try write(name: "Test UltraWide", marked: true,
+                  to: OverrideStore.overridePaths(vendorID: 0x1a2b, productID: 0xe25, root: root).filePath)
+        XCTAssertNil(detected())
+    }
+
     func testValidateTargetsWarnings() {
         let results = OverrideStore.validateTargets(
             [

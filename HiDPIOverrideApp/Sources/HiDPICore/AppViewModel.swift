@@ -284,6 +284,13 @@ public final class AppViewModel {
     public var canRevert: Bool { canModifyOverride && existingOverride?.exists == true }
     public var canRestoreBackup: Bool { canModifyOverride }
 
+    /// The saved Override belongs to another connection of this monitor, so macOS is not using it now.
+    public var needsReapplyForConnection: Bool {
+        hasVerifiedDetailSnapshot
+            && existingOverride?.exists == false
+            && conflictReport?.otherConnectionFile != nil
+    }
+
     public var isModeSwitchBlocked: Bool {
         isApplying || pendingRevert?.revertFailed == true || selectedDisplay?.isCGMappingAmbiguous == true
     }

@@ -94,6 +94,11 @@ struct MenuBarView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            if viewModel.needsReapplyForConnection {
+                Text("연결 방식이 바뀌어 저장한 설정이 빠졌습니다. 관리 창의 Override 설정에서 다시 적용하세요.")
+                    .font(.caption2)
+                    .foregroundStyle(.orange)
+            }
             if viewModel.selectedDisplay?.isCGMappingAmbiguous == true {
                 Text("동일 모델 다중 모니터 식별이 모호하여 실시간 전환이 잠겼습니다.")
                     .font(.caption2)
